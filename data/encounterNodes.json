@@ -75,7 +75,7 @@
     ],
     "fail": [],
     "consume": [],
-    "image": "rex"
+    "image": "dilophosaur-corpse"
   },
   {
     "title": "Flock of Dimorphodon",
@@ -96,7 +96,7 @@
       }
     ],
     "consume": [],
-    "image": "rex"
+    "image": "dimorphodon"
   },
   {
     "title": "Leafy Clearing",
@@ -138,7 +138,7 @@
         "amount": -5
       }
     ],
-    "image": "rex"
+    "image": "piranha"
   },
   {
     "title": "Replicant Diplodocus",
@@ -172,7 +172,7 @@
       }
     ],
     "consume": [],
-    "image": "rex"
+    "image": "replicant-diplodocus"
   },
   {
     "title": "Rushing Rapids",
@@ -253,7 +253,7 @@
       }
     ],
     "consume": [],
-    "image": "rex"
+    "image": "triceratops-corpse"
   },
   {
     "title": "Viny Pass",
@@ -314,7 +314,7 @@
         "amount": -5
       }
     ],
-    "image": "rex"
+    "image": "dilophosaur"
   },
   {
     "title": "Wild Dodo",
@@ -345,7 +345,7 @@
         "amount": -5
       }
     ],
-    "image": "rex"
+    "image": "dodo"
   },
   {
     "title": "Replicant Hunter",
@@ -380,7 +380,7 @@
         "amount": -15
       }
     ],
-    "image": "rex"
+    "image": "replicant-hunter"
   },
   {
     "title": "Replicant Mammoth",
@@ -410,7 +410,7 @@
         "amount": -10
       }
     ],
-    "image": "rex"
+    "image": "replicant-mammoth"
   },
   {
     "title": "Replicant Probe",
@@ -445,7 +445,7 @@
         "amount": -5
       }
     ],
-    "image": "rex"
+    "image": "replicant-probe"
   },
   {
     "title": "Wild Raptor",
@@ -484,7 +484,7 @@
         "amount": -5
       }
     ],
-    "image": "rex"
+    "image": "raptor"
   },
   {
     "title": "Wild Rex",
@@ -547,7 +547,7 @@
       }
     ],
     "consume": [],
-    "image": "rex"
+    "image": "stegosaurus"
   },
   {
     "title": "Wild Triceratops",
