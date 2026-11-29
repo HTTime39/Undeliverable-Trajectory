@@ -56,6 +56,8 @@ main :: proc() {
         input.ControlEnding()
     }
 
+    render.DrawKeyHints(state.gameState)
+
 		rl.EndDrawing()
   }
 }
