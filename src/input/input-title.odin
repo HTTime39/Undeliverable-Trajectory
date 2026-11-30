@@ -11,7 +11,7 @@ titleMenuSelected : int = 0
 // Procedures for controlling the title menu
 TitleMenuUp :: proc() { 
   // Move up menu list
-  if titleMenuSelected == len(render.TITLE_MENU) {
+  if titleMenuSelected == 0 {
     titleMenuSelected = len(render.TITLE_MENU) - 1
   } else {
     titleMenuSelected = abs((titleMenuSelected - 1) % len(render.TITLE_MENU))
@@ -26,6 +26,8 @@ TitleMenuEnter :: proc() {
   if titleMenuSelected == 0 {
     state.gameState = .DELIVERY_MENU
   } else if titleMenuSelected == 1 {
+    state.gameState = .TUTORIAL
+  } else if titleMenuSelected == 2 {
     state.isRunning = false
   }
   titleMenuSelected = 0

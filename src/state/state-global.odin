@@ -8,13 +8,18 @@ import rl "vendor:raylib"
 isRunning : bool = true
 isAnimating : bool = true
 
+// The images that make up the tutorial
+tutorialSteps : [dynamic]rl.Texture2D
+currentTutorialStep : int = 0
+
 // The states the game can be in
 GameState :: enum {
   TITLE, 
   DELIVERY_MENU,
   MAP,
   ENCOUNTER,
-  ENDING
+  ENDING,
+  TUTORIAL
 }
 
 // Current game state

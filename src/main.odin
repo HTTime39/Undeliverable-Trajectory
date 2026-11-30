@@ -32,6 +32,11 @@ main :: proc() {
     }
   }
 
+  // Load images for tutorial
+  for i in 0..<8 {
+    append(&state.tutorialSteps, rl.LoadTexture(fmt.ctprintf("assets/tutorial-%d.png", i)))
+  }
+
   for(!rl.WindowShouldClose() && state.isRunning) {
     deltaT := rl.GetFrameTime()
 
@@ -54,6 +59,9 @@ main :: proc() {
       case .ENDING:
         render.DrawEnding()
         input.ControlEnding()
+      case .TUTORIAL:
+        render.DrawTutorial(state.tutorialSteps[state.currentTutorialStep])
+        input.ControlTutorial()
     }
 
     render.DrawKeyHints(state.gameState)

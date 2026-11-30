@@ -9,7 +9,7 @@ TITLE_SIZE :: 64
 TITLE_MENU_SIZE :: 48
 TITLE_MENU_SPACING :: 70 // Vertical offsets
 
-TITLE_MENU:[2]cstring = {"Play", "Exit"}
+TITLE_MENU:[]cstring = {"Play", "Tutorial", "Exit"}
 
 DrawTitle :: proc(menuSelected: int) {
   rl.DrawText("Undeliverable Trajectory", (WINDOW_WIDTH - rl.MeasureText("Undeliverable Trajectory", TITLE_SIZE)) / 2, 200, TITLE_SIZE, rl.WHITE)
