@@ -24,6 +24,7 @@ main :: proc() {
   // Load images
 	state.encounterBackgrounds = rl.LoadTexture("assets/encounter-backgrounds.png")
   state.playerSprite = rl.LoadTexture("assets/player.png")
+  state.playerDead = rl.LoadTexture("assets/player-dead.png")
 
   // Load images for encounter specific sprites into map
   for node in state.encounterNodeList {
@@ -62,6 +63,9 @@ main :: proc() {
       case .TUTORIAL:
         render.DrawTutorial(state.tutorialSteps[state.currentTutorialStep])
         input.ControlTutorial()
+      case .DEATH_SCREEN:
+        render.DrawDeathScreen()
+        input.ControlDeathScreen()
     }
 
     render.DrawKeyHints(state.gameState)

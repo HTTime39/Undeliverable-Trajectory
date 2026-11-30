@@ -19,9 +19,12 @@ ENCOUNTER_BINDINGS:[]Binding = {
 RollEncounter :: proc() {
   if state.isRollComplete {
     // Returning to the map if the roll has already been made this encounter
-    state.gameState = .MAP
     state.isRolling = false
     state.isRollComplete = false
+    if state.CheckStatus() {
+      return
+    }
+    state.gameState = .MAP
     return
   }
 

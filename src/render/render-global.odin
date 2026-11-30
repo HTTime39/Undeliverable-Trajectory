@@ -67,6 +67,8 @@ DrawKeyHints :: proc(s:state.GameState) {
       t = "[W][S]: Change Selection   [ENTER]: Select"
     case .TUTORIAL:
       t = "Press [ENTER]"
+    case .DEATH_SCREEN:
+      t = "Press [ENTER]"
   }
   if s != .ENCOUNTER {
     rl.DrawText(t, 1275 - rl.MeasureText(t, fSize), 715 - fSize, fSize, rl.WHITE)

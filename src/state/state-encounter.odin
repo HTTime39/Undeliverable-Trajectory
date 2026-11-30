@@ -107,3 +107,12 @@ ApplyItemsToRoll :: proc(rollSuccessChance:f32) -> f32 {
 
   return result
 }
+
+// Returns true if it should go to the death screen
+CheckStatus :: proc() -> bool {
+  if player.cHp <= 0 {
+    gameState = .DEATH_SCREEN
+    return true
+  }
+  return false
+}

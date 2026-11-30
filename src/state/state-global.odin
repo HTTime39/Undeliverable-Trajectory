@@ -19,7 +19,8 @@ GameState :: enum {
   MAP,
   ENCOUNTER,
   ENDING,
-  TUTORIAL
+  TUTORIAL,
+  DEATH_SCREEN
 }
 
 // Current game state
@@ -101,6 +102,7 @@ encounterBackgrounds : rl.Texture2D
 encounterBGIndex := 5
 
 playerSprite : rl.Texture2D
+playerDead : rl.Texture2D
 
 // --------------------------------------------------
 
