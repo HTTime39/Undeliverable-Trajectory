@@ -25,8 +25,8 @@ GameState :: enum {
 // Current game state
 gameState : GameState = GameState.TITLE
 
-DecrementState :: proc() {
-  gameState = GameState(int(gameState) - 1)
+ReturnToTitle :: proc() {
+  gameState = .TITLE
 }
 
 // The delivery selected at the start of the game

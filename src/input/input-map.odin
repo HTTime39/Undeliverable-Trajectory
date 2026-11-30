@@ -70,7 +70,7 @@ NodeSelectEnter :: proc() {
 }
 
 MAP_BINDINGS:[]Binding = {
-  // {.BACKSPACE, state.DecrementState},
+  {.BACKSPACE, state.ReturnToTitle},
   {.A, NodeSelectLeft},
   {.LEFT, NodeSelectLeft},
   {.D, NodeSelectRight},

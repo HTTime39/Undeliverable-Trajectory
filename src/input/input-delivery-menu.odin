@@ -38,7 +38,7 @@ DELIVERY_BINDINGS:[]Binding = {
   {.S, DeliveryMenuDown},
   {.DOWN, DeliveryMenuDown},
   {.ENTER, DeliveryMenuEnter},
-  // {.BACKSPACE, state.DecrementState},
+  {.BACKSPACE, state.ReturnToTitle},
 }
 
 ControlDeliveryMenu :: proc() {
