@@ -13,7 +13,8 @@
     ],
     "fail": [],
     "consume": [],
-    "image": ""
+    "image": "",
+    "entrance": ""
   },
   {
     "title": "Abandoned Depot",
@@ -33,7 +34,8 @@
     ],
     "fail": [],
     "consume": [],
-    "image": ""
+    "image": "",
+    "entrance": ""
   },
   {
     "title": "Calm River",
@@ -59,7 +61,8 @@
         "amount": -5
       }
     ],
-    "image": ""
+    "image": "",
+    "entrance": ""
   },
   {
     "title": "Dilophosaur Corpse",
@@ -75,7 +78,8 @@
     ],
     "fail": [],
     "consume": [],
-    "image": "dilophosaur-corpse"
+    "image": "dilophosaur-corpse",
+    "entrance": ""
   },
   {
     "title": "Flock of Dimorphodon",
@@ -96,7 +100,8 @@
       }
     ],
     "consume": [],
-    "image": "dimorphodon"
+    "image": "dimorphodon",
+    "entrance": "hop"
   },
   {
     "title": "Leafy Clearing",
@@ -112,7 +117,8 @@
     ],
     "fail": [],
     "consume": [],
-    "image": ""
+    "image": "",
+    "entrance": ""
   },
   {
     "title": "Piranhas",
@@ -138,7 +144,8 @@
         "amount": -5
       }
     ],
-    "image": "piranha"
+    "image": "piranha",
+    "entrance": "shake"
   },
   {
     "title": "Replicant Diplodocus",
@@ -172,7 +179,8 @@
       }
     ],
     "consume": [],
-    "image": "replicant-diplodocus"
+    "image": "replicant-diplodocus",
+    "entrance": "shudder"
   },
   {
     "title": "Rushing Rapids",
@@ -193,7 +201,8 @@
         "amount": -10
       }
     ],
-    "image": ""
+    "image": "",
+    "entrance": ""
   },
   {
     "title": "Steep Cliff",
@@ -227,7 +236,8 @@
         "amount": -10
       }
     ],
-    "image": ""
+    "image": "",
+    "entrance": ""
   },
   {
     "title": "Triceratops Corpse",
@@ -253,7 +263,8 @@
       }
     ],
     "consume": [],
-    "image": "triceratops-corpse"
+    "image": "triceratops-corpse",
+    "entrance": ""
   },
   {
     "title": "Viny Pass",
@@ -283,7 +294,8 @@
       }
     ],
     "consume": [],
-    "image": ""
+    "image": "",
+    "entrance": ""
   },
   {
     "title": "Wild Dilophosaur",
@@ -314,7 +326,8 @@
         "amount": -5
       }
     ],
-    "image": "dilophosaur"
+    "image": "dilophosaur",
+    "entrance": "shudder"
   },
   {
     "title": "Wild Dodo",
@@ -345,7 +358,8 @@
         "amount": -5
       }
     ],
-    "image": "dodo"
+    "image": "dodo",
+    "entrance": "shudder"
   },
   {
     "title": "Replicant Hunter",
@@ -380,7 +394,8 @@
         "amount": -15
       }
     ],
-    "image": "replicant-hunter"
+    "image": "replicant-hunter",
+    "entrance": "hop"
   },
   {
     "title": "Replicant Mammoth",
@@ -410,7 +425,8 @@
         "amount": -10
       }
     ],
-    "image": "replicant-mammoth"
+    "image": "replicant-mammoth",
+    "entrance": "shake"
   },
   {
     "title": "Replicant Probe",
@@ -445,7 +461,8 @@
         "amount": -5
       }
     ],
-    "image": "replicant-probe"
+    "image": "replicant-probe",
+    "entrance": "hop"
   },
   {
     "title": "Wild Raptor",
@@ -484,7 +501,8 @@
         "amount": -5
       }
     ],
-    "image": "raptor"
+    "image": "raptor",
+    "entrance": "shudder"
   },
   {
     "title": "Wild Rex",
@@ -518,7 +536,8 @@
         "amount": -15
       }
     ],
-    "image": "rex"
+    "image": "rex",
+    "entrance": "shake"
   },
   {
     "title": "Wild Stegosaurus",
@@ -547,7 +566,8 @@
       }
     ],
     "consume": [],
-    "image": "stegosaurus"
+    "image": "stegosaurus",
+    "entrance": "shake"
   },
   {
     "title": "Wild Triceratops",
@@ -576,6 +596,7 @@
       }
     ],
     "consume": [],
-    "image": "triceratops"
+    "image": "triceratops",
+    "entrance": "shake"
   }
 ]

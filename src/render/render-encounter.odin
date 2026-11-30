@@ -132,28 +132,59 @@ AnimateEncounterEntry :: proc(deltaT:f32) {
     rl.Vector2{0, 0}, 0, rl.WHITE)
 
   // Slide in and shake entity
-  if state.currentEncounter.image != "" {
+  if state.currentEncounter.image != ""  {
     r : f32 = 0.0
     a : f32 = 10
+    dx : f32 = 0.0
+    dy : f32 = 0.0
 
-    if animTimer > math.sum(secTimers[:5]) {
-      r = a + (-a/secTimers[5])*(animTimer-math.sum(secTimers[:5]))
-    }
-    else if animTimer > math.sum(secTimers[:4]) {
-      r = -a + (2*a/secTimers[4])*(animTimer-math.sum(secTimers[:4]))
-      // Instead these are like angle + angular velocity * time
-    } else if animTimer > math.sum(secTimers[:3]) {
-      r = a + (-2*a/secTimers[3])*(animTimer-math.sum(secTimers[:3]))
+    if state.currentEncounter.entrance == "shake" {
+      if animTimer > math.sum(secTimers[:5]) {
+        r = a + (-a/secTimers[5])*(animTimer-math.sum(secTimers[:5]))
+      }
+      else if animTimer > math.sum(secTimers[:4]) {
+        r = -a + (2*a/secTimers[4])*(animTimer-math.sum(secTimers[:4]))
+        // Instead these are like angle + angular velocity * time
+      } else if animTimer > math.sum(secTimers[:3]) {
+        r = a + (-2*a/secTimers[3])*(animTimer-math.sum(secTimers[:3]))
+  
+      } else if animTimer > math.sum(secTimers[:2]) {
+        r = (a/secTimers[2])*(animTimer-math.sum(secTimers[:2]))
+      }
 
-    } else if animTimer > math.sum(secTimers[:2]) {
-      r = (a/secTimers[2])*(animTimer-math.sum(secTimers[:2]))
+    } else if state.currentEncounter.entrance == "shudder" {
+      if animTimer > math.sum(secTimers[:5]) {
+        dx = 20 + (-20/secTimers[5])*(animTimer-math.sum(secTimers[:5]))
+      }
+      else if animTimer > math.sum(secTimers[:4]) {
+        dx = -20 + (40/secTimers[4])*(animTimer-math.sum(secTimers[:4]))
+        // Instead these are like angle + angular velocity * time
+      } else if animTimer > math.sum(secTimers[:3]) {
+        dx = 20 + (-40/secTimers[3])*(animTimer-math.sum(secTimers[:3]))
+  
+      } else if animTimer > math.sum(secTimers[:2]) {
+        dx = (20/secTimers[2])*(animTimer-math.sum(secTimers[:2]))
+      }
 
+    } else if state.currentEncounter.entrance == "hop" {
+      if animTimer > math.sum(secTimers[:5]) {
+        dy = 20 + (-20/secTimers[5])*(animTimer-math.sum(secTimers[:5]))
+      }
+      else if animTimer > math.sum(secTimers[:4]) {
+        dy = -20 + (40/secTimers[4])*(animTimer-math.sum(secTimers[:4]))
+        // Instead these are like angle + angular velocity * time
+      } else if animTimer > math.sum(secTimers[:3]) {
+        dy = 20 + (-40/secTimers[3])*(animTimer-math.sum(secTimers[:3]))
+  
+      } else if animTimer > math.sum(secTimers[:2]) {
+        dy = (20/secTimers[2])*(animTimer-math.sum(secTimers[:2]))
+      }
     }
 
     rl.DrawTexturePro(
       state.encounterSprites[state.currentEncounter.image], 
       rl.Rectangle{0, 0, 64, 64}, 
-      rl.Rectangle{min(170, -330+(500/secTimers[1])*(max(0, animTimer-secTimers[0]))), 290, 540, 620}, 
+      rl.Rectangle{min(170 + dx, -330+(500/secTimers[1])*(max(0, animTimer-secTimers[0]))), 290 + dy, 540, 620}, 
       rl.Vector2{270, 310}, r, rl.WHITE)
   }
 
@@ -162,7 +193,7 @@ AnimateEncounterEntry :: proc(deltaT:f32) {
 
   DrawStatus()
 
-  if animTimer >= math.sum(secTimers) || (state.currentEncounter.image == "" && animTimer >= secTimers[0]) {
+  if animTimer >= math.sum(secTimers) || (state.currentEncounter.image == "" && animTimer >= secTimers[0]) || (state.currentEncounter.entrance == "" && animTimer >= math.sum(secTimers[:2])) {
     // Cleanup at the end of the animation
     state.isAnimating = false
     animTimer = 0.0

@@ -57,7 +57,8 @@ EncounterNode :: struct {
   reward: []Event, // Items and events that occur on passing the encounter
   fail: []Event, // Events that occur when the encounter is failed
   consume: []Event, // Consumption events that trigger when attempting the encounter
-  image: string // Name of the .png file associated with something that should be displayed in this encounter
+  image: string, // Name of the .png file associated with something that should be displayed in this encounter
+  entrance: string
 }
 
 LoadEncounterNodes :: proc() {
