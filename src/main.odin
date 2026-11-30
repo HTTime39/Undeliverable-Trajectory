@@ -33,7 +33,7 @@ main :: proc() {
   }
 
   // Load images for tutorial
-  for i in 0..<8 {
+  for i in 0..<9 {
     append(&state.tutorialSteps, rl.LoadTexture(fmt.ctprintf("assets/tutorial-%d.png", i)))
   }
 
