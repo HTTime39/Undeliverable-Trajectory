@@ -143,6 +143,9 @@ DrawNodeTitles :: proc() {
 }
 
 DrawMap :: proc() {
+  rl.DrawTexturePro(state.encounterBackgrounds, rl.Rectangle{f32(128*state.encounterBGIndex), 0, 128, 72}, rl.Rectangle{0, 0, 1280, 720}, rl.Vector2{0,0}, 0.0, rl.WHITE)
+  rl.DrawRectangle(0, 110, 1280, 520, rl.ColorAlpha(rl.BLACK, 0.6))
+
   DrawHexConnectors(i32(len(state.nodeMap[state.currentNodeLayer])), i32(len(state.nodeMap[state.currentNodeLayer + 1])))
 
   for i in 0..<2 {

@@ -98,7 +98,7 @@ LoadItemDictionary :: proc() {
 
 // Texture maps
 encounterBackgrounds : rl.Texture2D
-encounterBGIndex := 0
+encounterBGIndex := 5
 
 playerSprite : rl.Texture2D
 

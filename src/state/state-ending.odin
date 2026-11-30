@@ -69,5 +69,6 @@ EndingEnter :: proc() {
   HandleSelectedReward()
   ResetPlayer()
   SavePlayerState(player)
+  encounterBGIndex = 5
   gameState = .TITLE
 }

@@ -13,6 +13,10 @@ REWARDS : [4]cstring = {
 }
 
 DrawEnding :: proc() {
+  rl.DrawTexturePro(state.encounterBackgrounds, rl.Rectangle{f32(128*state.encounterBGIndex), 0, 128, 72}, rl.Rectangle{0, 0, 1280, 720}, rl.Vector2{0,0}, 0.0, rl.WHITE)
+  rl.DrawTexturePro(state.playerSprite, rl.Rectangle{0, 0, 28, 52}, rl.Rectangle{1000, 430, 168, 312}, rl.Vector2{0, 0}, 0, rl.WHITE)
+  rl.DrawRectangle(0, 80, 1280, 520, rl.ColorAlpha(rl.BLACK, 0.6))
+
   t := fmt.ctprintf("%s Reached", state.currentDelivery.destination)
   fSize : i32 = 60
 

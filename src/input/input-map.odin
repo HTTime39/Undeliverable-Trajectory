@@ -54,6 +54,7 @@ NodeSelectEnter :: proc() {
     state.currentEncounter = state.encounterNodeList[state.nodeMap[state.currentNodeLayer][state.nextNodeSelection]]
   } else {
   // This is runs when the player has reached the ending node
+    state.encounterBGIndex = rand.int_range(9, 12) // Pick one of the backgrounds with a structure to show on the ending screen
     state.gameState = .ENDING
     return
   }

@@ -1,5 +1,7 @@
 package render
 
+import "../state"
+
 import rl "vendor:raylib"
 
 WINDOW_WIDTH :: 1280
@@ -12,8 +14,37 @@ TITLE_MENU_SPACING :: 70 // Vertical offsets
 TITLE_MENU:[]cstring = {"Play", "Tutorial", "Exit"}
 
 DrawTitle :: proc(menuSelected: int) {
-  rl.DrawText("Undeliverable Trajectory", (WINDOW_WIDTH - rl.MeasureText("Undeliverable Trajectory", TITLE_SIZE)) / 2, 200, TITLE_SIZE, rl.WHITE)
-  
+  rl.DrawTexturePro(state.encounterBackgrounds, rl.Rectangle{f32(128*5), 0, 128, 72}, rl.Rectangle{0, 0, 1280, 720}, rl.Vector2{0,0}, 0.0, rl.WHITE)
+  rl.DrawTexturePro(state.playerSprite, rl.Rectangle{0, 0, 28, 52}, rl.Rectangle{950, 430, 168, 312}, rl.Vector2{0, 0}, 0, rl.WHITE)
+  rl.DrawTexturePro(
+      state.encounterSprites["triceratops"], 
+      rl.Rectangle{0, 0, 64, 64}, 
+      rl.Rectangle{0, 150, 540, 620}, 
+      rl.Vector2{0, 0}, 0, rl.WHITE)
+  rl.DrawTexturePro(
+      state.encounterSprites["rex"], 
+      rl.Rectangle{0, 0, 64, 64}, 
+      rl.Rectangle{-200, 150, 540, 620}, 
+      rl.Vector2{0, 0}, 0, rl.WHITE)
+  rl.DrawTexturePro(
+    state.encounterSprites["dimorphodon"], 
+    rl.Rectangle{0, 0, 64, 64}, 
+    rl.Rectangle{-200, -30, 540, 620}, 
+    rl.Vector2{0, 0}, 0, rl.WHITE)
+  rl.DrawTexturePro(
+      state.encounterSprites["dilophosaur"], 
+      rl.Rectangle{0, 0, 64, 64}, 
+      rl.Rectangle{-150, 150, 540, 620}, 
+      rl.Vector2{0, 0}, 0, rl.WHITE)
+
+  t : cstring = "Undeliverable Trajectory"
+  tx := (WINDOW_WIDTH - rl.MeasureText("Undeliverable Trajectory", TITLE_SIZE)) / 2
+  rl.DrawText(t, tx-3, 197, TITLE_SIZE, rl.BLACK)
+  rl.DrawText(t, tx-3, 203, TITLE_SIZE, rl.BLACK)
+  rl.DrawText(t, tx+3, 203, TITLE_SIZE, rl.BLACK)
+  rl.DrawText(t, tx+3, 197, TITLE_SIZE, rl.BLACK)
+  rl.DrawText(t, tx, 200, TITLE_SIZE, rl.WHITE)
+
   for i in 0..<len(TITLE_MENU) {
     if i == menuSelected {
       x : i32 = (WINDOW_WIDTH - rl.MeasureText(TITLE_MENU[i], TITLE_MENU_SIZE)) / 2
