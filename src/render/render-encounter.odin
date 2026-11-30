@@ -64,6 +64,8 @@ DrawEncounterDialogue :: proc(title:cstring, description:cstring="", passPercent
 
 selectToggle := false
 selectTogglePrevT : f64 = 0.0
+resultToggle := false
+resultTogglePrevT : f64 = 0.0
 
 DrawBagMenu :: proc(inventory:[dynamic]state.Payload) {
   rl.DrawRectangle(800, 0, 480, 570, rl.BLACK)
@@ -189,10 +191,29 @@ DrawRoll :: proc (results : [5]bool, deltaT: f32) {
         t = "PASS"
       }
 
+      successes := 0
+      for result in results {
+        if result {
+          successes += 1
+        }
+      }
+      if state.isRollComplete && successes >= state.currentEncounter.passCount {
+        c = rl.GREEN
+      } else if state.isRollComplete && successes < state.currentEncounter.passCount {
+        c = rl.RED
+      }
+
+      tc := rl.WHITE
+      
+      if state.isRollComplete && resultToggle {
+        tc = c
+        c = rl.WHITE
+      }
+
       rl.DrawRectanglePro(rl.Rectangle{190+225*f32(i), 360, diceWidth, diceWidth}, rl.Vector2{diceWidth/2, diceWidth/2}, 0, rl.PURPLE)
       rl.DrawRectanglePro(rl.Rectangle{190+225*f32(i), 360, diceWidth-10, diceWidth-10}, rl.Vector2{(diceWidth)/2-5, (diceWidth)/2-5}, 0, c)
 
-      rl.DrawText(t, i32(190 + 225*i) - rl.MeasureText(t, 55)/2, 332, 55, rl.WHITE)
+      rl.DrawText(t, i32(190 + 225*i) - rl.MeasureText(t, 55)/2, 332, 55, tc)
     }
 
     // Draw PASSED or FAILED depending on outcome of the rolls vs the encounter
@@ -211,6 +232,15 @@ DrawRoll :: proc (results : [5]bool, deltaT: f32) {
         c = rl.GREEN
         t = "PASSED"
       }
+
+      currentTime := rl.GetTime()
+      if currentTime - resultTogglePrevT >= 0.25 { // This is the flash interval for the roll results
+            resultToggle = !resultToggle
+            resultTogglePrevT = currentTime
+          }
+          if resultToggle {
+            c = rl.WHITE
+          }
 
       rl.DrawText(t, 640 - rl.MeasureText(t, 60)/2, 215, 60, c)
     }
