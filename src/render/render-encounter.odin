@@ -3,6 +3,7 @@ package render
 import "../state"
 
 import "core:fmt"
+import "core:strings"
 import "core:math"
 import rl "vendor:raylib"
 
@@ -258,11 +259,42 @@ DrawRoll :: proc (results : [5]bool, deltaT: f32) {
 
       c := rl.RED
       t : cstring = "FAILED"
+      pickups : cstring = ""
 
       if successes >= state.currentEncounter.passCount {
         c = rl.GREEN
         t = "PASSED"
+
+        // Prepare success events for display
+        for event in state.currentEncounter.reward {
+          amount := fmt.ctprint(event.amount)
+          if event.amount > 0 {
+            amount = fmt.ctprint("+", amount, sep="")
+          }
+          pickups = fmt.ctprint(pickups, strings.to_upper(event.name), " ", amount, "   ", sep="")
+        }
+      } else {
+        // Prepare failure events for display
+        for event in state.currentEncounter.fail {
+          amount := fmt.ctprint(event.amount)
+          if event.amount > 0 {
+            amount = fmt.ctprint("+", amount)
+          }
+          pickups = fmt.ctprint(pickups, strings.to_upper(event.name), " ", amount, "   ", sep="")
+        }
       }
+
+      // Prepare consumption events for display
+      for event in state.currentEncounter.consume {
+        amount := fmt.ctprint(event.amount)
+        if event.amount > 0 {
+          amount = fmt.ctprint("+", amount)
+        }
+        pickups = fmt.ctprint(pickups, strings.to_upper(event.name), " ", amount, "   ", sep="")
+      }
+
+      // Draw the resolution events under the dice
+      rl.DrawText(pickups, 640 - rl.MeasureText(pickups, 25) / 2, 470, 25, rl.WHITE)
 
       currentTime := rl.GetTime()
       if currentTime - resultTogglePrevT >= 0.25 { // This is the flash interval for the roll results
