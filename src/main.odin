@@ -25,8 +25,20 @@ main :: proc() {
 
   rl.SetTargetFPS(60)
 
+  scale := min(
+    f32(screen_w) / f32(render.WINDOW_WIDTH),
+    f32(screen_h) / f32(render.WINDOW_HEIGHT),
+  )
+  scaled_w := f32(render.WINDOW_WIDTH) * scale
+  scaled_h := f32(render.WINDOW_HEIGHT) * scale
+
   source_rect := rl.Rectangle{0, 0, render.WINDOW_WIDTH, -render.WINDOW_HEIGHT}
-  dest_rect   := rl.Rectangle{0, 0, f32(screen_w), f32(screen_h)}
+  dest_rect := rl.Rectangle{
+    x      = (f32(screen_w) - scaled_w) * 0.5,
+    y      = (f32(screen_h) - scaled_h) * 0.5,
+    width  = scaled_w,
+    height = scaled_h,
+  }
 
   // Loading player data
   state.player = state.LoadPlayerState()
