@@ -253,7 +253,11 @@
     "reward": [
       {
         "name": "meat",
-        "amount": 2
+        "amount": 1
+      },
+      {
+        "name": "meat",
+        "amount": 1
       }
     ],
     "fail": [
