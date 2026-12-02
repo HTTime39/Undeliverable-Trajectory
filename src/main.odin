@@ -53,10 +53,17 @@ main :: proc() {
   state.playerSprite = rl.LoadTexture("assets/player.png")
   state.playerDead = rl.LoadTexture("assets/player-dead.png")
 
-  // Load images for encounter specific sprites into map
+  // Load sound devices
+  rl.InitAudioDevice()
+  defer rl.CloseAudioDevice()
+
+  // Load images for encounter specific sprites into map + load sounds that appear in encounters
   for node in state.encounterNodeList {
     if node.image != "" {
       state.encounterSprites[string(node.image)] = rl.LoadTexture(fmt.ctprintf("assets/%s.png", node.image))
+    }
+    if node.sound != "" && !rl.IsSoundValid(state.soundEffects[node.sound]) {
+      state.soundEffects[node.sound] = rl.LoadSound(fmt.ctprintf("assets/sounds/%s.mp3", node.sound))
     }
   }
 
@@ -65,15 +72,12 @@ main :: proc() {
     append(&state.tutorialSteps, rl.LoadTexture(fmt.ctprintf("assets/tutorial/tutorial-%d.png", i)))
   }
 
-  // Load sound effects
-  rl.InitAudioDevice()
-  defer rl.CloseAudioDevice()
-
+  // Load interaction sound effects
   state.soundEffects["bump"] = rl.LoadSound("assets/sounds/bump.mp3")
   state.soundEffects["knock"] = rl.LoadSound("assets/sounds/knock.mp3")
-  state.soundEffects["small-dino-cry"] = rl.LoadSound("assets/sounds/small-dino-cry.mp3")
-  state.soundEffects["large-dino-cry"] = rl.LoadSound("assets/sounds/large-dino-cry.mp3")
-  state.soundEffects["replicant-cry"] = rl.LoadSound("assets/sounds/replicant-cry.mp3")
+  // state.soundEffects["small-dino-cry"] = rl.LoadSound("assets/sounds/small-dino-cry.mp3")
+  // state.soundEffects["large-dino-cry"] = rl.LoadSound("assets/sounds/large-dino-cry.mp3")
+  // state.soundEffects["replicant-cry"] = rl.LoadSound("assets/sounds/replicant-cry.mp3")
 
   for(!rl.WindowShouldClose() && state.isRunning) {
     deltaT := rl.GetFrameTime()
