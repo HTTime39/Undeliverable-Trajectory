@@ -15,6 +15,8 @@ ControlDeathScreen :: proc() {
 }
 
 DeathScreenEnter :: proc() {
+  rl.PlaySound(state.soundEffects["bump"])
+
   state.ResetPlayer()
   state.encounterBGIndex = 5
   state.gameState = .TITLE

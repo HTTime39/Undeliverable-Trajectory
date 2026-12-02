@@ -46,7 +46,6 @@ main :: proc() {
   // Load delivery menu data
   state.LoadDeliveriesData()
   state.LoadEncounterNodes()
-  
   state.LoadItemDictionary()
 
   // Load images
@@ -63,8 +62,18 @@ main :: proc() {
 
   // Load images for tutorial
   for i in 0..<9 {
-    append(&state.tutorialSteps, rl.LoadTexture(fmt.ctprintf("assets/tutorial-%d.png", i)))
+    append(&state.tutorialSteps, rl.LoadTexture(fmt.ctprintf("assets/tutorial/tutorial-%d.png", i)))
   }
+
+  // Load sound effects
+  rl.InitAudioDevice()
+  defer rl.CloseAudioDevice()
+
+  state.soundEffects["bump"] = rl.LoadSound("assets/sounds/bump.mp3")
+  state.soundEffects["knock"] = rl.LoadSound("assets/sounds/knock.mp3")
+  state.soundEffects["small-dino-cry"] = rl.LoadSound("assets/sounds/small-dino-cry.mp3")
+  state.soundEffects["large-dino-cry"] = rl.LoadSound("assets/sounds/large-dino-cry.mp3")
+  state.soundEffects["replicant-cry"] = rl.LoadSound("assets/sounds/replicant-cry.mp3")
 
   for(!rl.WindowShouldClose() && state.isRunning) {
     deltaT := rl.GetFrameTime()

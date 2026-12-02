@@ -8,6 +8,9 @@ import rl "vendor:raylib"
 isRunning : bool = true
 isAnimating : bool = true
 
+// Map containing all sound effects
+soundEffects : map[string]rl.Sound
+
 // The images that make up the tutorial
 tutorialSteps : [dynamic]rl.Texture2D
 currentTutorialStep : int = 0
@@ -59,7 +62,8 @@ EncounterNode :: struct {
   fail: []Event, // Events that occur when the encounter is failed
   consume: []Event, // Consumption events that trigger when attempting the encounter
   image: string, // Name of the .png file associated with something that should be displayed in this encounter
-  entrance: string
+  entrance: string,
+  sound: string
 }
 
 LoadEncounterNodes :: proc() {

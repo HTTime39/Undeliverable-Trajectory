@@ -20,6 +20,8 @@ DeliveryMenuDown :: proc() {
 }
 
 DeliveryMenuEnter :: proc() {
+  rl.PlaySound(state.soundEffects["bump"])
+  
   state.currentDelivery = state.deliveryList[state.selectedDelivery]
   state.GenerateMap()
   state.gameState = .MAP

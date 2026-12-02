@@ -46,6 +46,8 @@ GetMapSelectionBounds :: proc(currentIndex:int, currentCount:int, nextCount:int)
 }
 
 NodeSelectEnter :: proc() {
+  rl.PlaySound(state.soundEffects["bump"])
+
   // Setting new values
   state.currentNodeLayer += 1
   state.currentLayerIndex = state.nextNodeSelection

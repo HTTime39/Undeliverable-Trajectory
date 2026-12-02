@@ -15,6 +15,8 @@ ControlTutorial :: proc() {
 }
 
 TutorialNextStep :: proc() {
+  rl.PlaySound(state.soundEffects["bump"])
+  
   if state.currentTutorialStep == len(state.tutorialSteps) - 1 {
     state.currentTutorialStep = 0
     state.gameState = .TITLE

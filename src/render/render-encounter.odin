@@ -9,6 +9,7 @@ import rl "vendor:raylib"
 
 animTimer : f32 = 0.0
 rollAngle : f32 = 0.0
+playedSound : [5]bool = {false, false, false, false, false}
 
 DrawEncounter :: proc(deltaT:f32) {
   rl.DrawTexturePro(state.encounterBackgrounds, rl.Rectangle{f32(128*state.encounterBGIndex), 0, 128, 72}, rl.Rectangle{0, -150, 1280, 720}, rl.Vector2{0,0}, 0.0, rl.WHITE)
@@ -123,6 +124,12 @@ AnimateEncounterEntry :: proc(deltaT:f32) {
   animTimer += deltaT
   secTimers : []f32 = {0.5, 1.0, 0.15, 0.30, 0.30, 0.15}
   // Player slide, entity slide, shake, shake shake
+
+  // PLay encounter's entrance sound
+  if !state.playedSound && animTimer > math.sum(secTimers[:2]) {
+    state.playedSound = true
+    rl.PlaySound(state.soundEffects[state.currentEncounter.sound])
+  }
 
   // Slide in player
   rl.DrawTexturePro(
@@ -309,11 +316,37 @@ DrawRoll :: proc (results : [5]bool, deltaT: f32) {
     }
   }
 
+  // Playing knocking sound when a die stops rolling
+  if state.isAnimating {
+    if animTimer > 3.0 && !playedSound[0] {
+      fmt.println(animTimer)
+      playedSound[0] = true
+      rl.PlaySound(state.soundEffects["knock"])
+    } else if animTimer > 2.5 && !playedSound[1] {
+      fmt.println(animTimer)
+      playedSound[1] = true
+      rl.PlaySound(state.soundEffects["knock"])
+    } else if animTimer > 2.0 && !playedSound[2] {
+      fmt.println(animTimer)
+      playedSound[2] = true
+      rl.PlaySound(state.soundEffects["knock"])
+    } else if animTimer > 1.5 && !playedSound[3] {
+      fmt.println(animTimer)
+      playedSound[3] = true
+      rl.PlaySound(state.soundEffects["knock"])
+    } else if animTimer > 1.0 && !playedSound[4] {
+      fmt.println(animTimer)
+      playedSound[4] = true
+      rl.PlaySound(state.soundEffects["knock"])
+    } 
+  }
+  
   // Cleanup
   if animTimer > 3.5 {
     animTimer = 0.0
     rollAngle = 0.0
     state.isAnimating = false
     state.isRollComplete = true
+    playedSound = {false, false, false, false, false}
   }
 }

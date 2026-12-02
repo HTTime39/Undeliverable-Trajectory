@@ -14,7 +14,8 @@
     "fail": [],
     "consume": [],
     "image": "",
-    "entrance": ""
+    "entrance": "",
+    "sound": ""
   },
   {
     "title": "Abandoned Depot",
@@ -35,7 +36,8 @@
     "fail": [],
     "consume": [],
     "image": "",
-    "entrance": ""
+    "entrance": "",
+    "sound": ""
   },
   {
     "title": "Calm River",
@@ -62,7 +64,8 @@
       }
     ],
     "image": "",
-    "entrance": ""
+    "entrance": "",
+    "sound": ""
   },
   {
     "title": "Dilophosaur Corpse",
@@ -79,7 +82,8 @@
     "fail": [],
     "consume": [],
     "image": "dilophosaur-corpse",
-    "entrance": ""
+    "entrance": "",
+    "sound": ""
   },
   {
     "title": "Flock of Dimorphodon",
@@ -101,7 +105,8 @@
     ],
     "consume": [],
     "image": "dimorphodon",
-    "entrance": "hop"
+    "entrance": "hop",
+    "sound": "small-dino-cry"
   },
   {
     "title": "Leafy Clearing",
@@ -118,7 +123,8 @@
     "fail": [],
     "consume": [],
     "image": "",
-    "entrance": ""
+    "entrance": "",
+    "sound": ""
   },
   {
     "title": "Piranhas",
@@ -145,7 +151,8 @@
       }
     ],
     "image": "piranha",
-    "entrance": "shake"
+    "entrance": "shake",
+    "sound": "small-dino-cry"
   },
   {
     "title": "Replicant Diplodocus",
@@ -180,7 +187,8 @@
     ],
     "consume": [],
     "image": "replicant-diplodocus",
-    "entrance": "shudder"
+    "entrance": "shudder",
+    "sound": "replicant-cry"
   },
   {
     "title": "Rushing Rapids",
@@ -202,7 +210,8 @@
       }
     ],
     "image": "",
-    "entrance": ""
+    "entrance": "",
+    "sound": ""
   },
   {
     "title": "Steep Cliff",
@@ -237,7 +246,8 @@
       }
     ],
     "image": "",
-    "entrance": ""
+    "entrance": "",
+    "sound": ""
   },
   {
     "title": "Triceratops Corpse",
@@ -268,7 +278,8 @@
     ],
     "consume": [],
     "image": "triceratops-corpse",
-    "entrance": ""
+    "entrance": "",
+    "sound": ""
   },
   {
     "title": "Viny Pass",
@@ -299,7 +310,8 @@
     ],
     "consume": [],
     "image": "",
-    "entrance": ""
+    "entrance": "",
+    "sound": ""
   },
   {
     "title": "Wild Dilophosaur",
@@ -331,7 +343,8 @@
       }
     ],
     "image": "dilophosaur",
-    "entrance": "shudder"
+    "entrance": "shudder",
+    "sound": "small-dino-cry"
   },
   {
     "title": "Wild Dodo",
@@ -363,7 +376,8 @@
       }
     ],
     "image": "dodo",
-    "entrance": "shudder"
+    "entrance": "shudder",
+    "sound": "small-dino-cry"
   },
   {
     "title": "Replicant Hunter",
@@ -399,7 +413,8 @@
       }
     ],
     "image": "replicant-hunter",
-    "entrance": "hop"
+    "entrance": "hop",
+    "sound": "replicant-cry"
   },
   {
     "title": "Replicant Mammoth",
@@ -430,7 +445,8 @@
       }
     ],
     "image": "replicant-mammoth",
-    "entrance": "shake"
+    "entrance": "shake",
+    "sound": "replicant-cry"
   },
   {
     "title": "Replicant Probe",
@@ -466,7 +482,8 @@
       }
     ],
     "image": "replicant-probe",
-    "entrance": "hop"
+    "entrance": "hop",
+    "sound": "replicant-cry"
   },
   {
     "title": "Wild Raptor",
@@ -506,7 +523,8 @@
       }
     ],
     "image": "raptor",
-    "entrance": "shudder"
+    "entrance": "shudder",
+    "sound": "small-dino-cry"
   },
   {
     "title": "Wild Rex",
@@ -541,7 +559,8 @@
       }
     ],
     "image": "rex",
-    "entrance": "shake"
+    "entrance": "shake",
+    "sound": "large-dino-cry"
   },
   {
     "title": "Wild Stegosaurus",
@@ -571,7 +590,8 @@
     ],
     "consume": [],
     "image": "stegosaurus",
-    "entrance": "shake"
+    "entrance": "shake",
+    "sound": "large-dino-cry"
   },
   {
     "title": "Wild Triceratops",
@@ -601,6 +621,7 @@
     ],
     "consume": [],
     "image": "triceratops",
-    "entrance": "shake"
+    "entrance": "shake",
+    "sound": "large-dino-cry"
   }
 ]

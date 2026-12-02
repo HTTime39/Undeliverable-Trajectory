@@ -23,6 +23,8 @@ TitleMenuDown :: proc() {
 }
 TitleMenuEnter :: proc() {
   // Load whatever is selected
+  rl.PlaySound(state.soundEffects["bump"])
+  
   if titleMenuSelected == 0 {
     state.gameState = .DELIVERY_MENU
   } else if titleMenuSelected == 1 {

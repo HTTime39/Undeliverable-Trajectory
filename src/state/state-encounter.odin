@@ -11,6 +11,7 @@ isRolling : bool = false // Whether or not the dice roll animation is playing
 isRollComplete : bool = false
 currentRollPercentage : f32 = 0
 rollResults : [5]bool
+playedSound := false
 
 encounterSprites: map[string]rl.Texture2D
 

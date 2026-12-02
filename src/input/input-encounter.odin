@@ -17,6 +17,8 @@ ENCOUNTER_BINDINGS:[]Binding = {
 }
 
 RollEncounter :: proc() {
+  rl.PlaySound(state.soundEffects["bump"])
+
   if state.isRollComplete {
     // Returning to the map if the roll has already been made this encounter
     state.isRolling = false
@@ -140,6 +142,7 @@ RollEncounter :: proc() {
   state.isAnimating = true
   state.isRolling = true
   state.bagSelected = 0
+  state.playedSound = false
 }
 
 InventorySelectUp :: proc() {
@@ -155,11 +158,13 @@ InventorySelectDown :: proc() {
 }
 
 InventoryAddToUse :: proc() {
-// Adding a bag item to the pool of items to be used during this encounter
+  // Adding a bag item to the pool of items to be used during this encounter
   // Prevent deliverable cargo from being selected for use
   if state.bagSelected < len(state.currentDelivery.payloads) {
     return
   }
+
+  rl.PlaySound(state.soundEffects["bump"])
 
   state.usingItems[state.bagSelected] = !state.usingItems[state.bagSelected]
 }

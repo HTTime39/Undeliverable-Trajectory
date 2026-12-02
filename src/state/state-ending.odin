@@ -1,5 +1,7 @@
 package state
 
+import rl "vendor:raylib"
+
 rewardSelected := 0
 
 CalculateScore :: proc(p:PlayerState, delivery:Delivery) -> (int, string) {
@@ -66,6 +68,8 @@ HandleSelectedReward :: proc() {
 }
 
 EndingEnter :: proc() {
+  rl.PlaySound(soundEffects["bump"])
+  
   HandleSelectedReward()
   ResetPlayer()
   SavePlayerState(player)
