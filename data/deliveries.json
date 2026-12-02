@@ -30,23 +30,23 @@
     "payloads": [
       {
         "name": "Electrolyte Rehydration Drink",
-        "size": "l",
+        "size": "m",
         "weight": 12.0
       },
       {
         "name": "Electrolyte Rehydration Drink",
-        "size": "l",
+        "size": "m",
         "weight": 12.0
       },
       {
         "name": "Electrolyte Rehydration Drink",
-        "size": "l",
+        "size": "m",
         "weight": 12.0
       }
     ],
     "small": 0,
-    "medium": 0,
-    "large": 3,
+    "medium": 3,
+    "large": 0,
     "encounterLayers": 10
   },
   {
@@ -73,5 +73,110 @@
     "medium": 1,
     "large": 1,
     "encounterLayers": 12
+  },
+  {
+    "title": "Used Books",
+    "destination": "District 12 Library",
+    "payloads": [
+      {
+        "name": "Encyclopedia",
+        "size": "s",
+        "weight": 10.0
+      },
+      {
+        "name": "Dictionary",
+        "size": "s",
+        "weight": 10.0
+      },
+      {
+        "name": "Picture Book",
+        "size": "s",
+        "weight": 2.0
+      }
+    ],
+    "small": 3,
+    "medium": 0,
+    "large": 0,
+    "encounterLayers": 18
+  },
+  {
+    "title": "Relic Swords",
+    "destination": "Lunar Archives",
+    "payloads": [
+      {
+        "name": "Katana",
+        "size": "m",
+        "weight": 20.0
+      },
+      {
+        "name": "Saber",
+        "size": "m",
+        "weight": 20.0
+      }
+    ],
+    "small": 0,
+    "medium": 2,
+    "large": 0,
+    "encounterLayers": 26
+  },
+  {
+    "title": "Retro Video Games",
+    "destination": "Studio Stellar",
+    "payloads": [
+      {
+        "name": "Super Mario Bros.",
+        "size": "s",
+        "weight": 2.0
+      },
+      {
+        "name": "The Legend of Zelda",
+        "size": "s",
+        "weight": 2.0
+      },
+      {
+        "name": "Pacman",
+        "size": "s",
+        "weight": 2.0
+      },
+      {
+        "name": "Doom",
+        "size": "s",
+        "weight": 2.0
+      },
+      {
+        "name": "Galaga",
+        "size": "s",
+        "weight": 2.0
+      },
+      {
+        "name": "Elevator Action",
+        "size": "s",
+        "weight": 2.0
+      }
+    ],
+    "small": 6,
+    "medium": 0,
+    "large": 0,
+    "encounterLayers": 32
+  },
+  {
+    "title": "Theater Equipment",
+    "destination": "Satellite Theatre",
+    "payloads": [
+      {
+        "name": "Projector",
+        "size": "l",
+        "weight": 40.0
+      },
+      {
+        "name": "Projection Screen",
+        "size": "l",
+        "weight": 30.0
+      }
+    ],
+    "small": 0,
+    "medium": 0,
+    "large": 2,
+    "encounterLayers": 40
   }
 ]

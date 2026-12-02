@@ -399,7 +399,7 @@
     "fail": [
       {
         "name": "health",
-        "amount": -30
+        "amount": -35
       },
       {
         "name": "payloadStatus",
@@ -472,7 +472,7 @@
       },
       {
         "name": "payloadStatus",
-        "amount": -5
+        "amount": -15
       }
     ],
     "consume": [
@@ -545,7 +545,7 @@
     "fail": [
       {
         "name": "health",
-        "amount": -30
+        "amount": -35
       },
       {
         "name": "payloadStatus",
@@ -581,11 +581,11 @@
     "fail": [
       {
         "name": "health",
-        "amount": -10
+        "amount": -20
       },
       {
         "name": "payloadStatus",
-        "amount": -5
+        "amount": -15
       }
     ],
     "consume": [],
@@ -612,11 +612,11 @@
     "fail": [
       {
         "name": "health",
-        "amount": -10
+        "amount": -15
       },
       {
         "name": "payloadStatus",
-        "amount": -10
+        "amount": -20
       }
     ],
     "consume": [],
